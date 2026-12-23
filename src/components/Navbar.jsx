@@ -19,18 +19,18 @@ export default function Navbar() {
         <a href="#home" aria-label={`${profile.name}, back to top`} className="shrink-0 py-3 max-sm:hidden">
           <img src="/favicon.png" alt="" width="26" height="26" />
         </a>
-        {/* On narrow phones the links scroll sideways. */}
+        {/* The negative margins cancel the outer links' padding, so their text lines up with the page. */}
         <nav
           aria-label="Main"
           onPointerLeave={() => setHovered(null)}
-          className="-mx-3 flex overflow-x-auto max-sm:w-[calc(100%+1.5rem)] max-sm:justify-between [scrollbar-width:none]"
+          className="-mx-1 flex overflow-x-auto max-sm:w-[calc(100%+0.5rem)] max-sm:justify-between sm:-mx-3.5 [scrollbar-width:none]"
         >
           {LINKS.map(({ label, id }) => (
             <a
               key={id}
               href={`#${id}`}
               onPointerEnter={(event) => event.pointerType === "mouse" && setHovered(id)}
-              className="relative shrink-0 px-1.5 py-3 text-[0.8125rem] text-muted transition-colors duration-200 hover:text-fg sm:px-3.5 sm:py-2.5 sm:text-[0.9375rem]"
+              className="relative shrink-0 px-1 py-3 text-[clamp(0.6875rem,3.3vw,0.8125rem)] text-muted transition-colors duration-200 hover:text-fg sm:px-3.5 sm:py-2.5 sm:text-[0.9375rem]"
             >
               <AnimatePresence>
                 {hovered === id && (
