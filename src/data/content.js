@@ -35,7 +35,7 @@ export const projects = [
     name: "Lumen",
     summary: "AI literacy game for middle schoolers",
     details:
-      "I turned the AI course from Tech of Tomorrow, a youth nonprofit, into a game. The city's AI learned from bad data and knocked out the power, and you fix it by training a robot over 132 short rounds.",
+      "I turned the AI course from Tech of Tomorrow, a youth nonprofit, into a game. The city's AI learned from bad data and knocked out the power, and you fix it by training a robot over 132 interactive rounds.",
     stack: ["React", "TypeScript", "three.js"],
     site: "https://totlumen.vercel.app",
     code: "https://github.com/imVansh2010/lumen",
@@ -111,11 +111,8 @@ export const hobbies = {
   },
 };
 
-export const about = {
-  text: "I like programming because it gets me to think outside the box and come at problems in ways I normally wouldn't.",
-  facts: [
-    { label: "Location", value: "Washington State" },
-    { label: "Languages", value: "Python, JavaScript, TypeScript, Java" },
-    { label: "Tools", value: "React, Node.js, Tailwind CSS, three.js, Git" },
-  ],
-};
+export const facts = [
+  { label: "Location", value: "Washington State" },
+  { label: "Languages", value: "Python, JavaScript, TypeScript, Java" },
+  { label: "Tools", value: "React, Node.js, Tailwind CSS, three.js, Git" },
+];

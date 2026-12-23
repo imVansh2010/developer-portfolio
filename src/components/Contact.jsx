@@ -79,7 +79,7 @@ export default function Contact() {
           <MailIcon size={18} className="shrink-0" />
           <a
             href={`mailto:${profile.email}`}
-            className="min-w-0 break-words text-accent transition-colors duration-200 hover:text-fg"
+            className="-mr-3 min-w-0 break-words text-accent max-[22rem]:text-sm transition-colors duration-200 hover:text-fg"
           >
             {profile.email}
           </a>

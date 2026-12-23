@@ -63,7 +63,7 @@ export default function Cube({ title, text }) {
         <p className="mt-1.5 text-muted">{text}</p>
         {isAvailable && (
           <div className="mt-auto pt-6">
-            <Timer {...{ timeRef, phase, running, sceneRef }} />
+            <Timer timeRef={timeRef} phase={phase} running={running} sceneRef={sceneRef} />
           </div>
         )}
       </div>

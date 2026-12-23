@@ -6,7 +6,7 @@ import prettier from "eslint-config-prettier";
 import { defineConfig, globalIgnores } from "eslint/config";
 
 export default defineConfig([
-  globalIgnores(["dist", ".freebuff"]),
+  globalIgnores(["dist"]),
   {
     files: ["**/*.{js,jsx}"],
     extends: [
@@ -24,10 +24,6 @@ export default defineConfig([
         ecmaFeatures: { jsx: true },
         sourceType: "module",
       },
-    },
-    rules: {
-      /* Allow intentionally-unused capitalised identifiers (components, icons). */
-      "no-unused-vars": ["error", { varsIgnorePattern: "^[A-Z_]" }],
     },
   },
 ]);

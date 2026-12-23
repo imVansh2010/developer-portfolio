@@ -57,7 +57,7 @@ export function parseMoves(text) {
   }));
 }
 
-export function invert(moves) {
+function invert(moves) {
   return moves.map((move) => ({ ...move, angle: -move.angle })).reverse();
 }
 

@@ -13,7 +13,7 @@ import { profile } from "./data/content.js";
 /* Set this to true to put the site behind the passcode screen. */
 const GATE_ENABLED = false;
 
-const ROW = "grid gap-x-4 gap-y-12 lg:grid-cols-12";
+const ROW = "grid grid-cols-1 gap-x-4 gap-y-12 lg:grid-cols-12";
 
 export default function App() {
   const [unlocked, setUnlocked] = useState(!GATE_ENABLED);

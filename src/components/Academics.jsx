@@ -35,8 +35,7 @@ export default function Academics() {
           {scores.map(({ label, value, detail }) => (
             <div key={label} className="flex flex-col-reverse justify-end">
               <dt className="mt-2 text-muted">
-                {label}
-                {detail && <span className="block text-sm text-balance text-muted">{detail}</span>}
+                {label} {detail && <span className="inline-block text-xs text-balance">({detail})</span>}
               </dt>
               <dd className="text-[clamp(3rem,5vw,4.5rem)] leading-none font-medium tracking-tight max-[22rem]:text-[2.5rem] sm:max-lg:text-7xl">
                 <RollingNumber value={value} />

@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { about, profile } from "../data/content.js";
+import { facts, profile } from "../data/content.js";
 
 const EASE_OUT = [0.22, 1, 0.36, 1];
 
@@ -52,10 +52,12 @@ export default function Hero() {
         </motion.p>
       </div>
       <motion.div variants={fadeUp} className="tile p-5 sm:p-6 lg:col-span-5">
-        <p className="text-lg leading-normal">{about.text}</p>
-        <dl className="mt-4">
-          {about.facts.map(({ label, value }) => (
-            <div key={label} className="grid grid-cols-[6.5rem_1fr] border-t border-line py-2.5 last:pb-0">
+        <dl>
+          {facts.map(({ label, value }) => (
+            <div
+              key={label}
+              className="grid grid-cols-[6.5rem_1fr] border-t border-line py-2.5 first:border-t-0 first:pt-0 last:pb-0"
+            >
               <dt className="text-muted">{label}</dt>
               <dd>{value}</dd>
             </div>
