@@ -1,24 +1,14 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { motion, useAnimationControls } from "framer-motion";
-import { Chip } from "./ui.jsx";
-import { LockIcon, ArrowRightIcon } from "./icons.jsx";
 
-/* TEMPORARY: preview gate while the portfolio is still being built.
-   Set GATE_ENABLED to false in App.jsx (or delete this file + its use) to launch publicly. */
+/* This only keeps casual visitors out while the site is unfinished. The passcode
+   ships in the JavaScript bundle, so don't rely on it to protect anything. */
 const PASSCODE = "passvansh";
-
-/* Hostname shown in the fake terminal title bar, matching the hero card. */
-const HOST = "vansh@portfolio: ~";
 
 export default function PasscodeGate({ onUnlock }) {
   const [value, setValue] = useState("");
   const [error, setError] = useState(false);
-  const inputRef = useRef(null);
   const shake = useAnimationControls();
-
-  useEffect(() => {
-    inputRef.current?.focus();
-  }, []);
 
   function handleSubmit(event) {
     event.preventDefault();
@@ -28,94 +18,57 @@ export default function PasscodeGate({ onUnlock }) {
     }
     setError(true);
     setValue("");
-    inputRef.current?.focus();
-    shake.start({ x: [0, -9, 9, -6, 6, 0], transition: { duration: 0.4 } });
+    shake.start({ x: [0, -8, 8, -5, 5, 0], transition: { duration: 0.4 } });
   }
 
   return (
-    <div className="hero-bg flex min-h-svh items-center justify-center px-8 py-16">
+    <main className="shell flex min-h-svh items-center justify-center py-12">
       <motion.div
-        initial={{ opacity: 0, y: 24 }}
+        initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
-        className="w-full max-w-xl"
+        className="w-full max-w-md"
       >
-        {/* Nested so the entrance animation and the error shake don't fight over the same axis */}
-        <motion.div
-          animate={shake}
-          className="overflow-hidden rounded-2xl border border-line bg-card shadow-[0_24px_64px_rgba(0,0,0,0.45),0_0_0_1px_rgba(255,255,255,0.03)]"
-        >
-          <div className="flex items-center gap-2 border-b border-line-dim bg-panel px-5 py-4 xl:px-6 xl:py-5">
-            <span className="h-3.5 w-3.5 rounded-full bg-[#FF5F57] xl:h-4 xl:w-4" />
-            <span className="h-3.5 w-3.5 rounded-full bg-[#FEBC2E] xl:h-4 xl:w-4" />
-            <span className="h-3.5 w-3.5 rounded-full bg-[#28C840] xl:h-4 xl:w-4" />
-            <span className="ml-2 font-mono text-[16px] text-fg-muted xl:text-lg">{HOST}</span>
-          </div>
+        <motion.div animate={shake}>
+          <h1 className="text-[2rem] leading-tight font-medium tracking-tight sm:text-4xl">
+            I&apos;m still working on this site
+          </h1>
+          <p className="mt-3 text-lg text-muted">If I gave you the passcode, you can take a look.</p>
 
-          <div className="p-8 xl:p-10">
-            {/* NOTE: avoid Tailwind's base size class here — because the theme defines a
-                `base` color token, that class resolves to the color (#030712), not a size. */}
-            <p className="font-mono text-[15px] text-fg xl:text-lg">
-              <span className="mr-1.5 text-accent">$</span>./open-portfolio --preview
-            </p>
-
-            <LockIcon size={40} className="mt-6 text-accent" />
-
-            <h1 className="mt-5 text-3xl font-bold tracking-tight sm:text-4xl">This site is under construction</h1>
-
-            <p className="mt-4 text-lg leading-relaxed text-fg-muted">
-              A quick heads-up: the portfolio isn&apos;t finished yet, so for now it stays behind a passcode while I
-              finish the remaining sections.
-            </p>
-
-            <Chip accent className="mt-5">
-              <span className="h-2 w-2 rounded-full bg-accent" />
-              Temporary passcode &mdash; removed before launch
-            </Chip>
-
-            <form onSubmit={handleSubmit} className="mt-8">
-              <label htmlFor="passcode" className="block font-mono text-[15px] text-fg-muted">
-                passcode
-              </label>
-              <div className="mt-2.5 flex flex-col gap-3 sm:flex-row">
-                <input
-                  id="passcode"
-                  ref={inputRef}
-                  type="password"
-                  value={value}
-                  onChange={(event) => {
-                    setValue(event.target.value);
-                    if (error) setError(false);
-                  }}
-                  autoComplete="off"
-                  spellCheck="false"
-                  aria-invalid={error}
-                  aria-describedby={error ? "passcode-error" : undefined}
-                  placeholder="••••••••"
-                  className={`min-w-0 flex-1 rounded-xl border bg-base px-5 py-3.5 font-mono text-lg text-fg placeholder:text-fg-muted/50 ${
-                    error ? "border-[#FF5F57]" : "border-line focus:border-accent"
-                  }`}
-                />
-                <button
-                  type="submit"
-                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-accent px-7 py-3.5 text-lg font-semibold text-on-accent transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_4px_18px_rgba(34,197,94,0.35)]"
-                >
-                  Unlock
-                  <ArrowRightIcon size={20} />
-                </button>
-              </div>
-
-              <p
-                id="passcode-error"
-                role="alert"
-                className={`mt-3 font-mono text-[15px] text-[#FF5F57] ${error ? "" : "invisible"}`}
+          <form onSubmit={handleSubmit} className="mt-8">
+            <label htmlFor="passcode" className="text-muted">
+              Passcode
+            </label>
+            <div className="mt-2 flex gap-3">
+              <input
+                id="passcode"
+                type="password"
+                value={value}
+                onChange={(event) => {
+                  setValue(event.target.value);
+                  setError(false);
+                }}
+                autoComplete="off"
+                autoFocus
+                aria-invalid={error}
+                aria-describedby="passcode-error"
+                className={`min-w-0 flex-1 rounded-md border bg-page px-3.5 py-2 ${
+                  error ? "border-error" : "border-line-strong"
+                }`}
+              />
+              <button
+                type="submit"
+                className="cursor-pointer rounded-md bg-fg px-5 py-2 font-medium text-page transition-colors duration-300 hover:bg-accent"
               >
-                access denied: incorrect passcode
-              </p>
-            </form>
-          </div>
+                Enter
+              </button>
+            </div>
+            <p id="passcode-error" role="alert" className="mt-3 min-h-7 text-error">
+              {error ? "That's not the right passcode." : ""}
+            </p>
+          </form>
         </motion.div>
       </motion.div>
-    </div>
+    </main>
   );
 }

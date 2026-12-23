@@ -2,43 +2,13 @@
    Non-brand icons are re-exported from lucide-react; GitHub/LinkedIn
    brand marks stay as inline SVGs (Lucide no longer ships brand icons). */
 export {
-  Menu as MenuIcon,
-  X as XIcon,
+  ArrowUpRight as ArrowUpRightIcon,
+  Check as CheckIcon,
+  Copy as CopyIcon,
   Mail as MailIcon,
-  Lock as LockIcon,
-  ArrowRight as ArrowRightIcon,
-  ExternalLink as ExternalLinkIcon,
-  GitBranch as GitBranchIcon,
-  Trophy as TrophyIcon,
-  Code as CodeIcon,
-  Mountain as MountainIcon,
-  Grid3x3 as GridIcon,
+  Pause as PauseIcon,
+  Play as PlayIcon,
 } from "lucide-react";
-
-/* Basketball — official lucide "basketball" geometry (lucide's current
-   design: circle + diagonal seam + two curved seams). */
-export function BasketballIcon({ size = 24, className = "" }) {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className={className}
-    >
-      <circle cx="12" cy="12" r="10" />
-      <path d="M2.1 13.4A10.1 10.1 0 0 0 13.4 2.1" />
-      <path d="m5 4.9 14 14.2" />
-      <path d="M21.9 10.6a10.1 10.1 0 0 0-11.3 11.3" />
-    </svg>
-  );
-}
 
 export function GitHubIcon({ size = 18, className = "" }) {
   return (

@@ -3,5 +3,8 @@ dist/
 *.log
 .DS_Store
 
-# Freebuff agent scratch (preview logs, run notes)
+# Private notes
+notes/
+
+# Local agent scratch files
 .freebuff/

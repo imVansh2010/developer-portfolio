@@ -1,62 +1,97 @@
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { profile } from "../data/content.js";
-import { FadeIn, SectionHeading } from "./ui.jsx";
-import { GitHubIcon, LinkedInIcon, MailIcon } from "./icons.jsx";
+import ExternalLink from "./ExternalLink.jsx";
+import { ArrowUpRightIcon, CheckIcon, CopyIcon, GitHubIcon, LinkedInIcon, MailIcon } from "./icons.jsx";
+import Section from "./Section.jsx";
+import Tile from "./Tile.jsx";
+
+const COPIED_MS = 1800;
+
+function CopyButton({ text }) {
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (!copied) return undefined;
+    const timer = setTimeout(() => setCopied(false), COPIED_MS);
+    return () => clearTimeout(timer);
+  }, [copied]);
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+    } catch {
+      /* The browser refused. The address is right there to select by hand. */
+    }
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={copy}
+      aria-label="Copy email address"
+      className="relative -mr-3 ml-auto inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-lg text-muted transition-colors duration-200 hover:bg-line hover:text-fg"
+    >
+      <AnimatePresence initial={false} mode="popLayout">
+        <motion.span
+          key={copied ? "copied" : "copy"}
+          initial={{ opacity: 0, scale: 0.5 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0, scale: 0.5 }}
+          transition={{ type: "spring", stiffness: 500, damping: 28 }}
+          className={copied ? "text-accent" : ""}
+        >
+          {copied ? <CheckIcon size={18} /> : <CopyIcon size={18} />}
+        </motion.span>
+      </AnimatePresence>
+      <span role="status" className="sr-only">
+        {copied ? "Copied" : ""}
+      </span>
+    </button>
+  );
+}
+
+function ProfileLink({ href, icon, children }) {
+  return (
+    <ExternalLink
+      href={href}
+      className="group flex flex-1 items-center gap-3.5 border-t border-line py-4 transition-colors duration-200 hover:text-accent"
+    >
+      {icon}
+      {children}
+      <ArrowUpRightIcon
+        size={18}
+        className="ml-auto text-muted transition-[transform,color] duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
+      />
+    </ExternalLink>
+  );
+}
 
 export default function Contact() {
   return (
-    <section id="contact" className="hero-bg section-screen flex flex-col justify-center border-t border-line/50">
-      <div className="mx-auto flex max-w-[88rem] flex-col items-center px-8 py-16 text-center sm:py-24 xl:py-28">
-        <SectionHeading num="07" title="Contact" />
-
-        <FadeIn className="mt-6 xl:mt-8">
-          <p className="text-lg leading-relaxed text-fg-muted sm:text-xl xl:text-2xl">
-            Open to research opportunities, software projects, and STEM collaborations.
-          </p>
-        </FadeIn>
-
-        {/* Direct email action */}
-        <FadeIn delay={0.1} className="my-8">
+    <Section id="contact" title="Contact" className="lg:col-span-4">
+      <Tile className="flex flex-1 flex-col p-5 pb-1! sm:p-7">
+        <p className="pb-5 text-xl leading-normal">
+          If you have a research opportunity or a project I could help with, send me an email.
+        </p>
+        <div className="flex flex-1 items-center gap-3.5 border-t border-line py-2">
+          <MailIcon size={18} className="shrink-0" />
           <a
             href={`mailto:${profile.email}`}
-            className="inline-flex max-w-full cursor-pointer items-center gap-3 rounded-xl bg-accent px-9 py-5 text-lg font-semibold text-on-accent transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_4px_18px_rgba(34,197,94,0.35)] sm:text-xl xl:px-10 xl:py-6 xl:text-2xl"
+            className="min-w-0 break-words text-accent transition-colors duration-200 hover:text-fg"
           >
-            <MailIcon className="shrink-0 xl:h-7 xl:w-7" />
-            <span className="break-all">{profile.email}</span>
+            {profile.email}
           </a>
-        </FadeIn>
-
-        {/* GitHub / LinkedIn */}
-        <FadeIn delay={0.15} className="mb-8">
-          <div className="flex gap-3.5 xl:gap-4">
-            <a
-              href={profile.github}
-              target="_blank"
-              rel="noopener"
-              aria-label="GitHub"
-              title="GitHub"
-              className="inline-flex h-14 w-14 cursor-pointer items-center justify-center rounded-xl border border-line text-fg-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:text-accent xl:h-16 xl:w-16"
-            >
-              <GitHubIcon size={28} className="xl:h-8 xl:w-8" />
-            </a>
-            <a
-              href={profile.linkedin}
-              target="_blank"
-              rel="noopener"
-              aria-label="LinkedIn"
-              title="LinkedIn"
-              className="inline-flex h-14 w-14 cursor-pointer items-center justify-center rounded-xl border border-line text-fg-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:text-accent xl:h-16 xl:w-16"
-            >
-              <LinkedInIcon size={28} className="xl:h-8 xl:w-8" />
-            </a>
-          </div>
-        </FadeIn>
-
-        <FadeIn delay={0.2}>
-          <p className="font-mono text-[16px] text-fg-muted">
-            <span className="text-accent">$</span> echo "let's build something"
-          </p>
-        </FadeIn>
-      </div>
-    </section>
+          <CopyButton text={profile.email} />
+        </div>
+        <ProfileLink href={profile.github} icon={<GitHubIcon size={18} />}>
+          GitHub
+        </ProfileLink>
+        <ProfileLink href={profile.linkedin} icon={<LinkedInIcon size={18} />}>
+          LinkedIn
+        </ProfileLink>
+      </Tile>
+    </Section>
   );
 }
