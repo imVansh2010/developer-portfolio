@@ -1,14 +1,12 @@
-import { motion } from "framer-motion";
-
-const variants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 120, damping: 20 } },
-};
+import { motion, useReducedMotion } from "framer-motion";
+import { rise } from "../lib/motion.js";
 
 /* A bordered box inside a Section. */
 export default function Tile({ className = "", children, ...props }) {
+  const reducedMotion = useReducedMotion();
+
   return (
-    <motion.div variants={variants} className={`tile ${className}`} {...props}>
+    <motion.div variants={rise("16px", 0.45, reducedMotion)} className={`tile ${className}`} {...props}>
       {children}
     </motion.div>
   );

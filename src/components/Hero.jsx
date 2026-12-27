@@ -1,25 +1,20 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { facts, profile } from "../data/content.js";
-
-const EASE_OUT = [0.22, 1, 0.36, 1];
+import { EASE_OUT, rise } from "../lib/motion.js";
 
 const container = {
   hidden: {},
-  visible: { transition: { staggerChildren: 0.07 } },
-};
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 14 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE_OUT } },
-};
-
-const slideUp = {
-  hidden: { y: "110%" },
-  visible: { y: 0, transition: { duration: 0.9, ease: EASE_OUT } },
+  visible: { transition: { staggerChildren: 0.05 } },
 };
 
 /* A word that slides up from behind its own bottom edge. */
 function Word({ children }) {
+  const reducedMotion = useReducedMotion();
+  const slideUp = {
+    hidden: { transform: `translateY(${reducedMotion ? "0%" : "110%"})` },
+    visible: { transform: "translateY(0%)", transition: { duration: 0.6, ease: EASE_OUT } },
+  };
+
   return (
     <span className="-mb-[0.2em] inline-block overflow-hidden pb-[0.2em] align-top">
       <motion.span variants={slideUp} className="inline-block">
@@ -31,6 +26,7 @@ function Word({ children }) {
 
 export default function Hero() {
   const [first, last] = profile.name.split(" ");
+  const fadeUp = rise("10px", 0.5, useReducedMotion());
 
   return (
     <motion.section

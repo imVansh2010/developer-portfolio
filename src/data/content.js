@@ -114,5 +114,5 @@ export const hobbies = {
 export const facts = [
   { label: "Location", value: "Washington State" },
   { label: "Languages", value: "Python, JavaScript, TypeScript, Java" },
-  { label: "Tools", value: "React, Node.js, Tailwind CSS, three.js, Git" },
+  { label: "Tools", value: "React, Node.js, Tailwind CSS, Supabase, PyTorch, Git" },
 ];
