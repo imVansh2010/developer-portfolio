@@ -4,7 +4,7 @@ import { EASE_OUT, rise } from "../lib/motion.js";
 
 const container = {
   hidden: {},
-  visible: { transition: { staggerChildren: 0.05 } },
+  visible: { transition: { staggerChildren: 0.07 } },
 };
 
 /* A word that slides up from behind its own bottom edge. */
@@ -12,7 +12,7 @@ function Word({ children }) {
   const reducedMotion = useReducedMotion();
   const slideUp = {
     hidden: { transform: `translateY(${reducedMotion ? "0%" : "110%"})` },
-    visible: { transform: "translateY(0%)", transition: { duration: 0.6, ease: EASE_OUT } },
+    visible: { transform: "translateY(0%)", transition: { duration: 0.75, ease: EASE_OUT } },
   };
 
   return (
@@ -26,7 +26,7 @@ function Word({ children }) {
 
 export default function Hero() {
   const [first, last] = profile.name.split(" ");
-  const fadeUp = rise("10px", 0.5, useReducedMotion());
+  const fadeUp = rise("10px", 0.7, useReducedMotion());
 
   return (
     <motion.section
