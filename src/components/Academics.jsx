@@ -30,7 +30,7 @@ function ScoreDots({ score, delay }) {
 export default function Academics() {
   return (
     <Section id="academics" title="Academics" className="lg:col-span-5">
-      <Tile className="flex flex-1 flex-col p-5 sm:p-7">
+      <Tile className="flex flex-1 flex-col px-5 py-6 sm:px-7 sm:py-8">
         <dl className="grid grid-cols-2 gap-6">
           {scores.map(({ label, value, detail }) => (
             <div key={label} className="flex flex-col-reverse justify-end">

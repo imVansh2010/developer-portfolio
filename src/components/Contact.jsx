@@ -71,7 +71,7 @@ function ProfileLink({ href, icon, children }) {
 export default function Contact() {
   return (
     <Section id="contact" title="Contact" className="lg:col-span-4">
-      <Tile className="flex flex-1 flex-col p-5 pb-1! sm:p-7">
+      <Tile className="flex flex-1 flex-col px-5 pt-6 pb-2 sm:px-7 sm:pt-8">
         <p className="pb-5 text-xl leading-normal">
           If you have a research opportunity or a project I could help with, send me an email.
         </p>

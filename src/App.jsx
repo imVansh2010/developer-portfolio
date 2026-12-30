@@ -13,7 +13,7 @@ import { profile } from "./data/content.js";
 /* Set this to true to put the site behind the passcode screen. */
 const GATE_ENABLED = false;
 
-const ROW = "grid grid-cols-1 gap-x-4 gap-y-12 lg:grid-cols-12";
+const ROW = "grid grid-cols-1 gap-x-5 gap-y-16 lg:grid-cols-12";
 
 export default function App() {
   const [unlocked, setUnlocked] = useState(!GATE_ENABLED);
@@ -23,7 +23,7 @@ export default function App() {
       {unlocked ? (
         <>
           <Navbar />
-          <main className="shell space-y-12">
+          <main className="shell space-y-16 sm:space-y-20">
             <Hero />
             <Projects />
             <div className={ROW}>
@@ -35,7 +35,7 @@ export default function App() {
               <Contact />
             </div>
           </main>
-          <footer className="shell py-8 text-sm text-muted">
+          <footer className="shell pt-12 pb-10 text-sm text-muted">
             © {new Date().getFullYear()} {profile.name}
           </footer>
         </>

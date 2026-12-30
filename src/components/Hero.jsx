@@ -34,7 +34,7 @@ export default function Hero() {
       variants={container}
       initial="hidden"
       animate="visible"
-      className="grid gap-x-12 gap-y-8 pt-12 pb-2 sm:pt-16 lg:grid-cols-12 lg:items-center"
+      className="grid gap-x-12 gap-y-8 pt-14 pb-2 sm:pt-20 lg:grid-cols-12 lg:items-center"
     >
       <div className="lg:col-span-7">
         <h1 className="text-[clamp(2.25rem,4.7vw,4rem)] leading-[1.08] font-medium tracking-[-0.035em]">
@@ -43,16 +43,16 @@ export default function Hero() {
             <Word>{first}</Word> <Word>{last}</Word>
           </span>
         </h1>
-        <motion.p variants={fadeUp} className="mt-4 max-w-[42ch] text-xl leading-normal text-muted">
+        <motion.p variants={fadeUp} className="mt-5 max-w-[42ch] text-xl leading-normal text-muted">
           {profile.intro}
         </motion.p>
       </div>
-      <motion.div variants={fadeUp} className="tile p-5 sm:p-6 lg:col-span-5">
+      <motion.div variants={fadeUp} className="tile p-6 sm:p-7 lg:col-span-5">
         <dl>
           {facts.map(({ label, value }) => (
             <div
               key={label}
-              className="grid grid-cols-[6.5rem_1fr] border-t border-line py-2.5 first:border-t-0 first:pt-0 last:pb-0"
+              className="grid grid-cols-[6.5rem_1fr] border-t border-line py-3 first:border-t-0 first:pt-0 last:pb-0"
             >
               <dt className="text-muted">{label}</dt>
               <dd>{value}</dd>

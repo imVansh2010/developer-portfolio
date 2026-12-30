@@ -12,7 +12,7 @@ export default function Section({ id, title, className = "", children }) {
       viewport={{ once: true, amount: "some" }}
       transition={{ staggerChildren: 0.05 }}
     >
-      <h2 className="mb-4 text-xl font-medium tracking-tight">{title}</h2>
+      <h2 className="mb-5 text-xl font-medium tracking-tight">{title}</h2>
       {children}
     </motion.section>
   );

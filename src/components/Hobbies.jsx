@@ -14,12 +14,12 @@ export default function Hobbies() {
 
   return (
     <Section id="hobbies" title="Hobbies" className="lg:col-span-8">
-      <div className="grid flex-1 gap-4 sm:grid-cols-[1.9fr_1fr]">
-        <Tile className="p-5 sm:p-7">
+      <div className="grid flex-1 gap-5 sm:grid-cols-[1.9fr_1fr]">
+        <Tile className="px-5 py-6 sm:px-7 sm:py-8">
           <Cube title={cubing.title} text={cubing.text} />
         </Tile>
         <Tile
-          className="flex flex-col gap-6 p-5 sm:p-7"
+          className="flex flex-col gap-6 px-5 py-6 sm:px-7 sm:py-8"
           onViewportEnter={shoot}
           viewport={{ once: true, amount: 0.8 }}
           onPointerEnter={(event) => event.pointerType === "mouse" && shoot()}

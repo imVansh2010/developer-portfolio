@@ -6,8 +6,11 @@ export {
   Check as CheckIcon,
   Copy as CopyIcon,
   Mail as MailIcon,
+  Maximize2 as ExpandIcon,
   Pause as PauseIcon,
   Play as PlayIcon,
+  RotateCcw as ReplayIcon,
+  X as CloseIcon,
 } from "lucide-react";
 
 export function GitHubIcon({ size }) {

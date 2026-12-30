@@ -1,10 +1,13 @@
 /* All of the text and links on the page. Edit this file to update the site. */
 
 import gradetallyClip from "../assets/gradetally.mp4";
+import gradetallyLarge from "../assets/gradetally-large.mp4";
 import gradetallyPoster from "../assets/gradetally.webp";
 import lumenClip from "../assets/lumen.mp4";
+import lumenLarge from "../assets/lumen-large.mp4";
 import lumenPoster from "../assets/lumen.webp";
 import pbtimerClip from "../assets/pbtimer.mp4";
+import pbtimerLarge from "../assets/pbtimer-large.mp4";
 import pbtimerPoster from "../assets/pbtimer.webp";
 
 export const profile = {
@@ -21,12 +24,20 @@ export const projects = [
     summary: "Grade calculator for StudentVUE",
     users: "80+",
     details:
-      "I built this to help students see what a test or assignment would do to their grade. StudentVUE's API can't be used anymore, so it parses the gradebook that's already open on the page, which also keeps everyone's data local.",
+      "I built GradeTally to help students see what a test or assignment would do to their grade. It opens on top of StudentVUE and updates as they type.",
+    highlights: [
+      "Reads the gradebook right off the page, since StudentVUE's API can't be used anymore. This also keeps everyone's data local.",
+      "Works across different schools' versions of StudentVUE",
+      "Handles weighted categories, dropped scores, and ungraded assignments",
+      "Plain JavaScript with no dependencies, small enough to run from a bookmark",
+    ],
     stack: ["JavaScript"],
     site: "https://gradetally.vercel.app",
     code: "https://github.com/imVansh2010/gradetally",
     clip: {
       src: gradetallyClip,
+      /* A sharper copy for the pop-up. */
+      large: gradetallyLarge,
       poster: gradetallyPoster,
       description: "A final exam being added in GradeTally, which moves the projected grade from 88.06% to 89.93%",
     },
@@ -35,12 +46,19 @@ export const projects = [
     name: "Lumen",
     summary: "AI literacy game for middle schoolers",
     details:
-      "I turned the AI course from Tech of Tomorrow, a youth nonprofit, into a game. The city's AI learned from bad data and knocked out the power, and you fix it by training a robot over 132 interactive rounds.",
-    stack: ["React", "TypeScript", "three.js"],
+      "I turned the AI course from Tech of Tomorrow, a youth nonprofit, into a browser game. A city's AI learned from bad data and cut the power, and players train a robot to fix it.",
+    highlights: [
+      "132 interactive rounds on how AI learns, fact-checking, prompting, and online safety",
+      "Hands-on activities, like building a spam filter",
+      "A city generated entirely in code with three.js and custom shaders",
+      "Accounts and cloud saves through Supabase, with rules that limit players to their own data",
+    ],
+    stack: ["React", "TypeScript", "three.js", "Supabase"],
     site: "https://totlumen.vercel.app",
     code: "https://github.com/imVansh2010/lumen",
     clip: {
       src: lumenClip,
+      large: lumenLarge,
       poster: lumenPoster,
       description:
         "A round of Lumen where the player sets how much each clue counts until an AI sorts all six gems correctly",
@@ -48,14 +66,22 @@ export const projects = [
   },
   {
     name: "pbtimer",
-    summary: "Speedcubing timer",
+    summary: "Speedcubing timer and solve analyzer",
+    tag: "Machine learning",
     details:
-      "A modern, simple timer for practicing. It has scrambles for 12 different events and keeps track of your averages and personal bests, plus a graph of your times so you can see if you're getting faster.",
-    stack: ["React", "TypeScript", "cubing.js"],
+      "pbtimer started as a simple timer for practicing. I'm now adding a camera and computer vision to show cubers where they lose time in a solve.",
+    highlights: [
+      "Records 3×3 solves and lets you mark each stage, then points out what cost the most time",
+      "In development: two PyTorch models that find the cube and read its stickers, to mark the stages automatically",
+      "95% of stickers read correctly in early tests on a recording kept out of training, up from 25%",
+      "Scrambles for 2×2, 3×3, and 4×4, plus averages, personal bests, and progress charts",
+    ],
+    stack: ["React", "TypeScript", "PyTorch"],
     site: "https://pbtimer.vercel.app",
     code: "https://github.com/imVansh2010/pbtimer",
     clip: {
       src: pbtimerClip,
+      large: pbtimerLarge,
       poster: pbtimerPoster,
       description: "A solve being timed in pbtimer, then added to the session stats",
     },
@@ -63,7 +89,7 @@ export const projects = [
 ];
 
 export const scores = [
-  { label: "GPA", value: "3.93" },
+  { label: "GPA", value: "3.98" },
   { label: "SAT", value: "1460", detail: "760 math, 700 reading" },
 ];
 

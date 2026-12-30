@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { competitions, tutoring } from "../data/content.js";
 import RollingNumber from "./RollingNumber.jsx";
 import Section from "./Section.jsx";
-import StudentDots from "./StudentDots.jsx";
+import StudentIcons from "./StudentIcons.jsx";
 import Tile from "./Tile.jsx";
 
 const VIEWPORT = { once: true, amount: 1 };
@@ -39,7 +39,7 @@ function Competition({ competition, delay }) {
   const { name, about, years } = competition;
 
   return (
-    <div className="grid gap-x-6 gap-y-5 py-6 first:pt-0 last:pb-0 sm:grid-cols-[1fr_2.4fr]">
+    <div className="grid gap-x-6 gap-y-5 py-7 first:pt-0 last:pb-0 sm:grid-cols-[1fr_2.4fr]">
       <div>
         <h3 className="text-xl font-medium tracking-tight">{name}</h3>
         <p className="text-muted">{about}</p>
@@ -56,13 +56,13 @@ function Competition({ competition, delay }) {
 export default function Achievements() {
   return (
     <Section id="achievements" title="Achievements" className="lg:col-span-7">
-      <div className="flex flex-1 flex-col gap-4">
-        <Tile className="flex flex-1 flex-col justify-center divide-y divide-line p-5 sm:p-7">
+      <div className="flex flex-1 flex-col gap-5">
+        <Tile className="flex flex-1 flex-col justify-center divide-y divide-line px-5 py-6 sm:px-7 sm:py-8">
           {competitions.map((competition, i) => (
             <Competition key={competition.name} competition={competition} delay={0.2 + i * 0.3} />
           ))}
         </Tile>
-        <Tile className="grid items-center gap-x-8 gap-y-6 p-5 sm:grid-cols-[1fr_1.5fr] sm:p-7">
+        <Tile className="grid items-center gap-x-8 gap-y-6 px-5 py-6 sm:grid-cols-[1fr_1.5fr] sm:px-7 sm:py-8">
           <div>
             <h3 className="text-xl font-medium tracking-tight">Tutoring</h3>
             <p className="mt-3 flex text-6xl font-medium tracking-tight">
@@ -71,7 +71,7 @@ export default function Achievements() {
             </p>
             <p className="mt-2.5 text-muted">{tutoring.text}</p>
           </div>
-          <StudentDots count={tutoring.students} />
+          <StudentIcons count={tutoring.students} />
         </Tile>
       </div>
     </Section>
